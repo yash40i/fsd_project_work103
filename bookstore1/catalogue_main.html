@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Book Catalogue</title>
+    <style>
+        /* --- Existing Main Catalogue Styles --- */
+        body { 
+            font-family: Arial, sans-serif; 
+            padding: 20px; 
+            background-color: #f0f4f8; 
+            color: #333;
+        }
+        h2 { 
+            color: #007bff; 
+            border-bottom: 2px solid #007bff; 
+            padding-bottom: 10px; 
+            margin-bottom: 20px; 
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .info-box {
+            padding: 15px;
+            border: 1px dashed #007bff;
+            background-color: #e6f3ff;
+            border-radius: 6px;
+            margin-bottom: 30px; /* Added margin for separation */
+        }
+
+        /* --- Consolidated Department Catalogue Styles --- */
+        .catalogue-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+        }
+        .catalogue-table th, .catalogue-table td { 
+            border: 1px solid #ddd; 
+            padding: 10px; 
+            text-align: left; 
+        }
+        .catalogue-table th { 
+            background-color: #007bff; /* Changed from f5f5f5 to match main theme */
+            color: white; 
+        }
+        .catalogue-table img { 
+            width: 70px; 
+            height: auto; 
+            border-radius: 4px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        .add-to-cart { 
+            background-color: #28a745; 
+            color: white; 
+            border: none; 
+            padding: 8px 12px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            transition: background-color 0.3s; 
+        }
+        .add-to-cart:hover { 
+            background-color: #1e7e34; 
+        }
+        .dept-heading {
+            color: #333;
+            margin-top: 30px;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 5px;
+        }
+        
+        /* CSE-specific class adjustment for consistency */
+        .book-snapshot {
+            width: 70px;
+            height: 100px;
+            text-align: center;
+            line-height: 100px;
+            display: block; /* Ensures it acts like a block for sizing */
+            border: 1px solid #ccc;
+            padding: 0;
+            margin: auto; /* Center the box */
+        }
+        .cse-book-details {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h2>Welcome to the Consolidated Book Catalogue 📚</h2>
+
+   
+    <p>Below is the complete list of books from all departments.</p>
+
+    <table class="catalogue-table">
+        <thead>
+            <tr>
+                <th>Department</th>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            
+            <tr>
+                <td>**CSE**</td>
+                <td>
+                    <div class="book-snapshot"><img src="XMLBible.jpg"></div>
+                </td>
+                <td>XML Bible</td>
+                <td>Winston</td>
+                <td>Wiely</td>
+                <td>$40.5</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**CSE**</td>
+                <td>
+                    <div class="book-snapshot"><img src="Html.png"></div>
+                </td>
+                <td>HTML in 24 hours</td>
+                <td>Sam Peter</td>
+                <td>Sam publication</td>
+                <td>$50</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            
+            <tr>
+                <td>**ECE**</td>
+                <td><img src="digitsignal.jpg" alt="Digital Signal Processing"></td>
+                <td>Digital Signal Processing</td>
+                <td>A. V. Oppenheim</td>
+                <td>Pearson</td>
+                <td>$850</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**ECE**</td>
+                <td><img src="vlsi.jpg" alt="VLSI Design"></td>
+                <td>VLSI Design</td>
+                <td>K. R. Laker</td>
+                <td>McGraw Hill</td>
+                <td>$920</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**ECE**</td>
+                <td><img src="communicationsystems.jpg" alt="Communication Systems"></td>
+                <td>Communication Systems</td>
+                <td>Simon Haykin</td>
+                <td>Wiley</td>
+                <td>$780</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            
+            <tr>
+                <td>**EEE**</td>
+                <td><img src="powersystem.jpg" alt="Power Systems"></td>
+                <td>Power System Analysis</td>
+                <td>Hadi Saadat</td>
+                <td>McGraw Hill</td>
+                <td>$980</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**EEE**</td>
+                <td><img src="electrical machines.jpg" alt="Electrical Machines"></td>
+                <td>Electrical Machines</td>
+                <td>P. S. Bimbhra</td>
+                <td>Khanna Publishers</td>
+                <td>$750</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**EEE**</td>
+                <td><img src="control systems engineering.jpg" alt="Control Systems"></td>
+                <td>Control Systems Engineering</td>
+                <td>Norman S. Nise</td>
+                <td>Wiley</td>
+                <td>$890</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            
+            <tr>
+                <td>**CIVIL**</td>
+                <td><img src="structuralanalysis.jpg" alt="Structural Analysis"></td>
+                <td>Structural Analysis</td>
+                <td>R. C. Hibbeler</td>
+                <td>Pearson</td>
+                <td>$1100</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**CIVIL**</td>
+                <td><img src="fluidmechanics.jpg" alt="Fluid Mechanics"></td>
+                <td>Fluid Mechanics</td>
+                <td>Yunus A. Çengel</td>
+                <td>McGraw Hill</td>
+                <td>$820</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td>**CIVIL**</td>
+                <td><img src="Geotechnical.png"></td>
+                <td>Geotechnical Engineering</td>
+                <td>Braja M. Das</td>
+                <td>Cengage</td>
+                <td>$950</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            
+        </tbody>
+    </table>
+
+
+<script>
+    // Initialize cart in Local Storage if it doesn't exist
+    if (!localStorage.getItem('shoppingCart')) {
+        localStorage.setItem('shoppingCart', JSON.stringify([]));
+    }
+
+    // Function to handle adding a book to the cart
+    function addToCart(button) {
+        const row = button.closest('tr'); // Get the parent row (<tr>)
+        const cells = row.querySelectorAll('td'); // Get all cells (<td>) in the row
+
+        // Extract book details based on the unified table structure (index 2-5)
+        const bookTitle = cells[2].textContent.trim();
+        const priceText = cells[5].textContent.trim().replace('$', '').replace('₹', '');
+        const price = parseFloat(priceText);
+        
+        // Skip if price is not a valid number
+        if (isNaN(price)) {
+            alert('Error: Could not determine book price.');
+            return;
+        }
+
+        let cart = JSON.parse(localStorage.getItem('shoppingCart'));
+        let bookFound = false;
+
+        // Check if book already exists in cart and increment quantity
+        for (let item of cart) {
+            if (item.title === bookTitle) {
+                item.quantity += 1;
+                bookFound = true;
+                break;
+            }
+        }
+
+        // If book is new, add it to the cart
+        if (!bookFound) {
+            cart.push({
+                title: bookTitle,
+                price: price,
+                quantity: 1
+            });
+        }
+
+        // Save the updated cart back to Local Storage
+        localStorage.setItem('shoppingCart', JSON.stringify(cart));
+        
+        alert(`${bookTitle} added to cart!`);
+    }
+
+    // Attach the addToCart function to all 'Add to Cart' buttons
+    document.addEventListener('DOMContentLoaded', () => {
+        const buttons = document.querySelectorAll('.add-to-cart');
+        buttons.forEach(button => {
+            button.onclick = function() {
+                addToCart(this);
+            };
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>CSE Books</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <style>
+        .book-cover { width: 60px; height: 80px; object-fit: cover; border: 1px solid #ccc; }
+    </style>
+</head>
+<body>
+
+    <h2 style="color: #0056b3;">Computer Science (CSE) Catalogue</h2>
+
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><img src="XMLBible.jpg" alt="XML Bible" class="book-cover"></td>
+                <td>XML Bible</td>
+                <td>Winston</td>
+                <td>Wiely</td>
+                <td>$40.5</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td><img src="Artifical Intelligence.jpg" alt="AI" class="book-cover"></td>
+                <td>Artificial Intelligence</td>
+                <td>S. Russel</td>
+                <td>Princeton Hall</td>
+                <td>$63.0</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td><img src="java2.jpg" alt="Java 2" class="book-cover"></td>
+                <td>Java 2</td>
+                <td>Watson</td>
+                <td>BPB Publications</td>
+                <td>$35.5</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td><img src="Html.png" alt="HTML 24" class="book-cover"></td>
+                <td>HTML in 24 hours</td>
+                <td>Sam Peter</td>
+                <td>Sam Publication</td>
+                <td>$50.0</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+        </tbody>
+    </table>
+<script>
+        // Initialize cart in Local Storage if it doesn't exist
+        if (!localStorage.getItem('shoppingCart')) {
+            localStorage.setItem('shoppingCart', JSON.stringify([]));
+        }
+
+        // Function to handle adding a book to the cart
+        function addToCart(button) {
+            const row = button.closest('tr'); // Get the parent row (<tr>)
+            const cells = row.querySelectorAll('td'); // Get all cells (<td>) in the row
+
+            // Indices: 0-Cover, 1-Title, 2-Author, 3-Publisher, 4-Price, 5-Action
+            const bookTitle = cells[1].textContent.trim();
+            // Remove currency symbol and parse price
+            const priceText = cells[4].textContent.trim().replace('$', '').replace('₹', '');
+            const price = parseFloat(priceText);
+            
+            if (isNaN(price)) {
+                alert('Error: Could not determine book price.');
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('shoppingCart'));
+            let bookFound = false;
+
+            // Check if book already exists in cart and increment quantity
+            for (let item of cart) {
+                if (item.title === bookTitle) {
+                    item.quantity += 1;
+                    bookFound = true;
+                    break;
+                }
+            }
+
+            // If book is new, add it to the cart
+            if (!bookFound) {
+                cart.push({
+                    title: bookTitle,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            // Save the updated cart back to Local Storage
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            
+            alert(`"${bookTitle}" added to cart!`);
+        }
+    </script>
+    
+</body>
+</html>

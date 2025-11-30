@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EEE Books Catalogue</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #ffffff; color: #333; }
+        h3 { color: #b30000; border-bottom: 2px solid #b30000; padding-bottom: 8px; margin-bottom: 15px; }
+        .catalogue-table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        .catalogue-table th, .catalogue-table td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        .catalogue-table th { background-color: #f5f5f5; color: #333; }
+        .catalogue-table img { width: 70px; height: auto; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .add-to-cart { background-color: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; transition: background-color 0.3s; }
+        .add-to-cart:hover { background-color: #1e7e34; }
+    </style>
+</head>
+<body>
+
+    <h3>Electrical and Electronics Engineering (EEE) Books</h3>
+
+    <table class="catalogue-table">
+        <thead>
+            <tr>
+                <th>Cover</th>
+                <th>Title</th>
+                <th>Author</th>
+                <th>Publisher</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><img src="powersystem.jpg"></td>
+                <td>Power System Analysis</td>
+                <td>Hadi Saadat</td>
+                <td>McGraw Hill</td>
+                <td>$980</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td><img src="electrical machines.jpg"></td>
+                <td>Electrical Machines</td>
+                <td>P. S. Bimbhra</td>
+                <td>Khanna Publishers</td>
+                <td>$750</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+            <tr>
+                <td><img src="control systems engineering.jpg"></td>
+                <td>Control Systems Engineering</td>
+                <td>Norman S. Nise</td>
+                <td>Wiley</td>
+                <td>$890</td>
+                <td><button class="add-to-cart" onclick="addToCart(this)">Add to Cart</button></td>
+            </tr>
+        </tbody>
+    </table>
+<script>
+        // Initialize cart in Local Storage if it doesn't exist
+        if (!localStorage.getItem('shoppingCart')) {
+            localStorage.setItem('shoppingCart', JSON.stringify([]));
+        }
+
+        // Function to handle adding a book to the cart
+        function addToCart(button) {
+            const row = button.closest('tr'); // Get the parent row (<tr>)
+            const cells = row.querySelectorAll('td'); // Get all cells (<td>) in the row
+
+            // Indices: 0-Cover, 1-Title, 2-Author, 3-Publisher, 4-Price, 5-Action
+            const bookTitle = cells[1].textContent.trim();
+            // Remove currency symbol and parse price
+            const priceText = cells[4].textContent.trim().replace('$', '').replace('₹', '');
+            const price = parseFloat(priceText);
+            
+            if (isNaN(price)) {
+                alert('Error: Could not determine book price.');
+                return;
+            }
+
+            let cart = JSON.parse(localStorage.getItem('shoppingCart'));
+            let bookFound = false;
+
+            // Check if book already exists in cart and increment quantity
+            for (let item of cart) {
+                if (item.title === bookTitle) {
+                    item.quantity += 1;
+                    bookFound = true;
+                    break;
+                }
+            }
+
+            // If book is new, add it to the cart
+            if (!bookFound) {
+                cart.push({
+                    title: bookTitle,
+                    price: price,
+                    quantity: 1
+                });
+            }
+
+            // Save the updated cart back to Local Storage
+            localStorage.setItem('shoppingCart', JSON.stringify(cart));
+            
+            alert(`"${bookTitle}" added to cart!`);
+        }
+    </script>
+   
+
+</body>
+</html>

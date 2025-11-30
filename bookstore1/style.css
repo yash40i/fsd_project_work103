@@ -1,0 +1,108 @@
+/* ================================================= */
+/* 1. GLOBAL STYLES (Applies to ALL Pages)  */
+/* ================================================= */
+
+body {
+    font-family: Arial, sans-serif; 
+    color: #333;
+    padding: 20px; 
+    background-color: #f7f7f7; 
+    /* Example of Task 7b & 7c: Background Image and Repetition */
+    /* background-image: url('pattern.gif'); */
+    /* background-repeat: repeat; */
+}
+
+/* Task 7d: Link State Styling */
+A:link { 
+    text-decoration: none; 
+    color: #0066cc; 
+}
+A:visited { 
+    text-decoration: none; 
+    color: #800080; 
+}
+A:active { 
+    text-decoration: none; 
+    color: green; 
+}
+A:hover { 
+    text-decoration: underline; 
+    color: red; 
+    font-weight: bold;
+}
+
+
+/* ================================================= */
+/* 2. REGISTRATION/LOGIN FORM STYLES        */
+/* ================================================= */
+
+.form-container { 
+    max-width: 600px; /* Use 400px for Login, 600px for Registration */
+    margin: 30px auto; 
+    background: white; 
+    padding: 30px; 
+    border-radius: 8px; 
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); 
+}
+.form-group { margin-bottom: 15px; }
+label { display: block; margin-bottom: 5px; font-weight: bold; }
+input[type="text"], 
+input[type="password"], 
+textarea, 
+select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+/* Specific styling for the buttons */
+.submit-btn { 
+    background-color: #007bff; 
+    color: white; 
+    padding: 10px 15px; 
+    border: none; 
+    border-radius: 4px; 
+    cursor: pointer; 
+    margin-right: 10px;
+}
+.submit-btn:hover { background-color: #0056b3; }
+
+
+/* ================================================= */
+/* 3. CATALOGUE/CART TABLE STYLES           */
+/* ================================================= */
+
+.data-table { 
+    width: 90%; 
+    border-collapse: collapse; 
+    margin: 20px auto; 
+    background-color: white;
+}
+.data-table th, .data-table td { 
+    border: 1px solid #ddd; 
+    padding: 12px; 
+    text-align: left; 
+}
+.data-table th { 
+    background-color: #007bff; 
+    color: white; 
+    font-weight: bold;
+}
+
+/* Special styling for the cart total row */
+.total-row td {
+    font-weight: bold;
+    background-color: #e9ecef;
+    font-size: 1.2em;
+    text-align: right;
+}
+
+/* Task 7a: Custom Font/Style Selector Example */
+.headline {
+    color: red; 
+    font-size: 24px; 
+    font-family: "Times New Roman", serif; 
+    text-decoration: underline;
+}
